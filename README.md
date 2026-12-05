@@ -121,3 +121,9 @@ Use `list_products` and [the live credit catalog](https://kairossignal.com/v1/cr
 Measurements and research only; not investment advice. [Terms](https://kairossignal.com/terms).
 
 License: MIT
+
+## Forensic Investigations, CSV Packs & x402 Math
+- Investigations Hub: https://kairossignal.com/investigations/
+- Instant 90-day Verified CSV Packs ($49 / $149): https://kairossignal.com/buy#csv-packs
+- Direct x402 Math Discovery: https://kairossignal.com/x402 (`/x402/v1/math/{get_hodge_regime_sieve,get_rmt_regime_state,get_depin_slashing_audit,get_shap_node_attribution,get_listing_dilution_score}?symbol=AKT`)
+- Custom IC Diligence ($3,500): https://kairossignal.com/diligence
