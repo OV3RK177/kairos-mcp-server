@@ -1,0 +1,45 @@
+name: Publish Package to npmjs (OIDC Trusted Publishing)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Upgrade npm for OIDC Trusted Publishing (>= 11.15.0)
+        run: npm install -g npm@latest
+
+      - name: Install dependencies and verify entrypoint
+        run: |
+          npm ci --ignore-scripts
+          node --check index.mjs
+          npm pack --dry-run
+
+      - name: Publish via npm Trusted Publishing (OIDC + Provenance)
+        run: |
+          PKG_VER=$(jq -r .version package.json)
+          PUBLISHED_VER=$(npm view "kairos-mcp-server@${PKG_VER}" version 2>/dev/null || true)
+          if [ "$PUBLISHED_VER" = "$PKG_VER" ]; then
+            echo "kairos-mcp-server@${PKG_VER} is already published on npm; skipping."
+            exit 0
+          fi
+          npm publish --provenance --ignore-scripts --access public
