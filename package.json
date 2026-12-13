@@ -1,6 +1,6 @@
 {
   "name": "kairos-mcp-server",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "description": "Kairos Signal MCP bridge for DePIN and physical-world data, source-linked observations and descriptive research analytics. Access and limits vary by tool.",
   "main": "index.mjs",
   "type": "module",
