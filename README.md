@@ -2,6 +2,8 @@
 
 # Kairos Signal MCP Server — DePIN and world data
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ov3rk177-kairos-mcp-server-909a488b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ov3rk177-kairos-mcp-server-909a488b)
+
 Measured DePIN telemetry, physical-world datasets and descriptive research analytics through REST and MCP. Use source links, observation times and coverage metadata to decide whether a result is suitable for your question. Availability and freshness vary by feed.
 
 Kairos Signal is not a property-owner contact or lead-generation service. The current product is data and research, not a promise of profitable trading signals.
